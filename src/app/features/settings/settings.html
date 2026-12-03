@@ -1,0 +1,241 @@
+<main class="page">
+  <nav class="topbar" aria-label="Main">
+    <a class="wordmark" routerLink="/">
+      <img src="orbitr-logo.png" alt="orbitr" width="78" height="32" />
+    </a>
+    <a class="topbar__link" routerLink="/dashboard">Dashboard</a>
+  </nav>
+
+  <header class="hero">
+    <h1 class="hero__title">Your <em class="accent">settings</em></h1>
+    <app-cat class="hero__cat" pose="sit" says="says hi." />
+  </header>
+
+  <section class="band" aria-labelledby="cat-title">
+    <h2 class="band__title" id="cat-title">Your <em class="accent">cat</em></h2>
+    <div class="band__body">
+      <app-cat-picker heading="Change your cat color" (done)="status.set('Saved.')" />
+      <p class="ui-status" role="status" aria-live="polite">{{ status() }}</p>
+    </div>
+  </section>
+
+  <app-get-app class="get-app-spot" />
+
+  <section class="band" aria-labelledby="streak-title">
+    <h2 class="band__title" id="streak-title">Your <em class="accent">streaks</em></h2>
+    <div class="band__body">
+      <p>
+        Streaks are fun, but not necessary. Your dashboard shows how many days in a row you've
+        logged something, and your cat will cheer you on. Turn it off anytime if you'd rather not
+        see it.
+      </p>
+      <label class="ui-check">
+        <input
+          type="checkbox"
+          [checked]="streaks.enabled()"
+          (change)="streaks.setEnabled($any($event.target).checked)"
+        />
+        Show my streaks
+      </label>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="lock-title">
+    <h2 class="band__title" id="lock-title">Your <em class="accent">lock</em></h2>
+    <div class="band__body">
+      <p>
+        Add a PIN so only you can open orbitr on this device. It's optional. orbitr asks for it every
+        time you open it, and once a day if you leave it open.
+      </p>
+      <p>
+        For maximum privacy, we recommend using orbitr on a device you use alone and keeping it
+        locked with a passcode, password, fingerprint, or face unlock.
+      </p>
+      <p>
+        If you forget your PIN, we can't recover it. The only way back in is to delete everything
+        orbitr saved on this device, so keep a backup.
+      </p>
+
+      @if (lockMode() === 'idle') {
+        @if (lock.enabled()) {
+          <p class="ui-quiet">orbitr is locked with a PIN.</p>
+          <div class="ui-actions">
+            <button type="button" class="ui-btn" (click)="startLock('change')">Change PIN</button>
+            <button type="button" class="ui-btn ui-btn--plain" (click)="startLock('off')">
+              Turn off lock
+            </button>
+          </div>
+        } @else {
+          <div class="ui-actions">
+            <button type="button" class="ui-btn" (click)="startLock('set')">Set a PIN</button>
+          </div>
+        }
+      } @else {
+        <form class="pin-form" (submit)="saveLock($event)">
+          @if (lockMode() !== 'set') {
+            <div class="ui-field">
+              <label for="pin-current">Current PIN</label>
+              <input
+                id="pin-current"
+                class="ui-input"
+                type="password"
+                inputmode="numeric"
+                autocomplete="off"
+                maxlength="6"
+                [value]="currentPin()"
+                (input)="currentPin.set($any($event.target).value)"
+              />
+            </div>
+          }
+          @if (lockMode() !== 'off') {
+            <div class="ui-field">
+              <label for="pin-new">{{ lockMode() === 'set' ? 'PIN' : 'New PIN' }} (4 to 6 numbers)</label>
+              <input
+                id="pin-new"
+                class="ui-input"
+                type="password"
+                inputmode="numeric"
+                autocomplete="off"
+                maxlength="6"
+                [value]="newPin()"
+                (input)="newPin.set($any($event.target).value)"
+              />
+            </div>
+            <div class="ui-field">
+              <label for="pin-repeat">Type it again</label>
+              <input
+                id="pin-repeat"
+                class="ui-input"
+                type="password"
+                inputmode="numeric"
+                autocomplete="off"
+                maxlength="6"
+                [value]="repeatPin()"
+                (input)="repeatPin.set($any($event.target).value)"
+              />
+            </div>
+          }
+          <div class="ui-actions">
+            <button type="submit" class="ui-btn" [disabled]="savingLock()">
+              {{ lockMode() === 'off' ? 'Turn off lock' : 'Save PIN' }}
+            </button>
+            <button type="button" class="ui-btn ui-btn--plain" (click)="cancelLock()">Cancel</button>
+          </div>
+        </form>
+      }
+      <p class="ui-status" role="status" aria-live="polite">{{ lockStatus() }}</p>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="data-title">
+    <h2 class="band__title" id="data-title">Your <em class="accent">data</em></h2>
+    <div class="band__body">
+      <p>
+        Your entries are stored only on your current device, so they stay private to you. That also
+        means we can't recover them for you. Keep a backup in case you clear your browser or change
+        devices.
+      </p>
+
+      @if (backup.needsReminder()) {
+        <p class="reminder" role="note">
+          {{
+            lastBackupText()
+              ? 'Your last backup was ' + lastBackupText() + '. Time for a new one.'
+              : "You haven't made a backup yet."
+          }}
+        </p>
+      } @else {
+        <p class="ui-quiet">Your last backup was {{ lastBackupText() }}.</p>
+      }
+
+      <ul class="explain">
+        <li>
+          <strong>Export my data</strong> will save a single file to your device containing all your
+          entries, settings, and your cat.
+        </li>
+        <li>
+          <strong>Import a backup</strong> will add the entries from that file to your current
+          device. Nothing already here is erased.
+        </li>
+      </ul>
+
+      <div class="ui-actions">
+        <button type="button" class="ui-btn" (click)="exportData()">Export my data</button>
+        <button type="button" class="ui-btn ui-btn--plain" (click)="fileInput.click()">
+          Import a backup
+        </button>
+        <input
+          #fileInput
+          class="file-input"
+          type="file"
+          accept="application/json,.json"
+          (change)="importFile($event)"
+        />
+      </div>
+      <p class="ui-status" role="status" aria-live="polite">{{ backupStatus() }}</p>
+
+      <h3 class="subhead">How to move your entries to a new device</h3>
+      <ol class="steps">
+        <li>On your old device, open orbitr and go to Settings. Then tap Export my data.</li>
+        <li>Send the exported file to your new device.</li>
+        <li>On your new device, open orbitr.</li>
+        <li>Go to Settings.</li>
+        <li>Tap Import a backup.</li>
+        <li>Choose the file to import it into your current device.</li>
+      </ol>
+
+      <h3 class="subhead">More</h3>
+      <ul class="links">
+        <li><a routerLink="/your-data">Learn how backups work</a></li>
+        <li><a routerLink="/privacy">Privacy Policy</a></li>
+        <li><a routerLink="/privacy/health">Consumer Health Data Privacy Policy</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="delete-title">
+    <h2 class="band__title" id="delete-title">Delete <em class="accent">everything</em></h2>
+    <div class="band__body">
+      <p>
+        This permanently deletes everything you have saved in orbitr on this device. It cannot be
+        undone. Export a backup first if you might want it later.
+      </p>
+
+      @if (confirmingDelete()) {
+        <div class="ui-field">
+          <label for="delete-confirm">Type DELETE to confirm.</label>
+          <input
+            id="delete-confirm"
+            class="ui-input"
+            autocomplete="off"
+            [value]="deleteText()"
+            (input)="deleteText.set($any($event.target).value)"
+          />
+        </div>
+        <div class="ui-actions">
+          <button
+            type="button"
+            class="ui-btn"
+            [disabled]="deleteText().trim() !== 'DELETE'"
+            (click)="deleteAll()"
+          >
+            Delete all my data
+          </button>
+          <button type="button" class="ui-btn ui-btn--plain" (click)="cancelDelete()">
+            Cancel
+          </button>
+        </div>
+      } @else {
+        <div class="ui-actions">
+          <button type="button" class="ui-btn ui-btn--plain" (click)="confirmingDelete.set(true)">
+            Delete all my data
+          </button>
+        </div>
+      }
+    </div>
+  </section>
+
+  <p class="credit">
+    Art, photos, and fonts by wonderful people. See the <a routerLink="/credits">Credits</a>.
+  </p>
+</main>

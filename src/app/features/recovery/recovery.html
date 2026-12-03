@@ -1,0 +1,147 @@
+<main class="ui-page">
+  <a class="ui-back" routerLink="/dashboard">Back to your dashboard</a>
+
+  <header>
+    <app-cat pose="lay" says="is resting alongside you." />
+    <h1 class="ui-title">Recovery log</h1>
+  </header>
+
+  <section class="ui-card" aria-label="New recovery">
+    <app-recovery-form idPrefix="new" [clearAfterSave]="true" (saved)="add($event)" />
+  </section>
+
+  @if (recoveries().length) {
+    <ol class="ui-list" aria-label="Saved recoveries, newest first">
+      @for (recovery of recoveries(); track recovery.id) {
+        <li class="ui-card">
+          @if (editingId() === recovery.id) {
+            <app-recovery-form
+              [initial]="inputOf(recovery)"
+              [idPrefix]="'edit-' + recovery.id"
+              submitLabel="Save changes"
+              [cancellable]="true"
+              (saved)="update(recovery.id, $event)"
+              (cancelled)="editingId.set(null)"
+            />
+          } @else {
+            <h2 class="ui-card__title">{{ recovery.what }}</h2>
+            @if (recoveryDates(recovery)) {
+              <p class="ui-meta">{{ recoveryDates(recovery) }}</p>
+            }
+            @if (recovery.note) {
+              <p class="ui-read">{{ recovery.note }}</p>
+            }
+
+            @if (confirmingId() === recovery.id) {
+              <p>Delete this recovery and all its updates?</p>
+              <div class="ui-actions">
+                <button type="button" class="ui-btn" (click)="remove(recovery.id)">Delete</button>
+                <button type="button" class="ui-btn ui-btn--plain" (click)="confirmingId.set(null)">
+                  Keep it
+                </button>
+              </div>
+            } @else {
+              <div class="ui-actions">
+                <button
+                  type="button"
+                  class="ui-btn ui-btn--quiet"
+                  (click)="editingId.set(recovery.id)"
+                >
+                  Edit<span class="sr-only"> {{ recovery.what }}</span>
+                </button>
+                <button
+                  type="button"
+                  class="ui-btn ui-btn--plain"
+                  (click)="confirmingId.set(recovery.id)"
+                >
+                  Delete<span class="sr-only"> {{ recovery.what }}</span>
+                </button>
+              </div>
+            }
+          }
+
+          <section class="updates" [attr.aria-label]="'Updates for ' + recovery.what">
+            <h3 class="updates__title">Updates</h3>
+
+            @if (addingTo() === recovery.id) {
+              <app-recovery-update-form
+                [idPrefix]="'add-' + recovery.id"
+                (saved)="addUpdate(recovery.id, $event)"
+                (cancelled)="addingTo.set(null)"
+              />
+            } @else {
+              <div class="ui-actions">
+                <button
+                  type="button"
+                  class="ui-btn ui-btn--quiet"
+                  (click)="addingTo.set(recovery.id)"
+                >
+                  Add an update<span class="sr-only"> for {{ recovery.what }}</span>
+                </button>
+              </div>
+            }
+
+            @if (updatesFor(recovery.id).length) {
+              <ol class="updates__list">
+                @for (item of updatesFor(recovery.id); track item.id) {
+                  <li class="updates__item">
+                    @if (editingUpdateId() === item.id) {
+                      <app-recovery-update-form
+                        [initial]="updateInputOf(item)"
+                        [idPrefix]="'edit-update-' + item.id"
+                        submitLabel="Save changes"
+                        (saved)="editUpdate(item.id, $event)"
+                        (cancelled)="editingUpdateId.set(null)"
+                      />
+                    } @else {
+                      <p class="ui-meta">{{ longDate(item.date) }}</p>
+                      @if (item.feeling !== null) {
+                        <p>{{ emotionLabel(item.feeling) }}</p>
+                      }
+                      @if (item.note) {
+                        <p class="ui-read">{{ item.note }}</p>
+                      }
+
+                      @if (confirmingUpdateId() === item.id) {
+                        <p>Delete this update?</p>
+                        <div class="ui-actions">
+                          <button type="button" class="ui-btn" (click)="removeUpdate(item.id)">
+                            Delete
+                          </button>
+                          <button
+                            type="button"
+                            class="ui-btn ui-btn--plain"
+                            (click)="confirmingUpdateId.set(null)"
+                          >
+                            Keep it
+                          </button>
+                        </div>
+                      } @else {
+                        <div class="ui-actions">
+                          <button
+                            type="button"
+                            class="ui-btn ui-btn--quiet"
+                            (click)="editingUpdateId.set(item.id)"
+                          >
+                            Edit<span class="sr-only"> this update</span>
+                          </button>
+                          <button
+                            type="button"
+                            class="ui-btn ui-btn--plain"
+                            (click)="confirmingUpdateId.set(item.id)"
+                          >
+                            Delete<span class="sr-only"> this update</span>
+                          </button>
+                        </div>
+                      }
+                    }
+                  </li>
+                }
+              </ol>
+            }
+          </section>
+        </li>
+      }
+    </ol>
+  }
+</main>

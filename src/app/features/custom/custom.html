@@ -1,0 +1,171 @@
+<main class="ui-page">
+  <a class="ui-back" routerLink="/dashboard">Back to your dashboard</a>
+
+  <header>
+    <app-cat pose="sit" says="is curious about what you'll keep track of." />
+    <h1 class="ui-title">Write your own</h1>
+    <p class="ui-lede">Make a tracker for anything else you want to keep track of.</p>
+  </header>
+
+  <section class="ui-card" aria-label="New tracker">
+    <div class="ui-field">
+      <label for="new-tracker">Name your tracker</label>
+      <input
+        id="new-tracker"
+        class="ui-input"
+        type="text"
+        [value]="newName()"
+        (input)="newName.set($any($event.target).value)"
+        (keydown.enter)="addTracker()"
+      />
+    </div>
+    <div class="ui-actions">
+      <button type="button" class="ui-btn" [disabled]="!canAdd()" (click)="addTracker()">
+        Save tracker
+      </button>
+    </div>
+  </section>
+
+  @if (trackers().length) {
+    <ol class="ui-list" aria-label="Your trackers">
+      @for (tracker of trackers(); track tracker.id) {
+        <li class="ui-card">
+          @if (renamingId() === tracker.id) {
+            <div class="ui-field">
+              <label [for]="'rename-' + tracker.id">Tracker name</label>
+              <input
+                [id]="'rename-' + tracker.id"
+                class="ui-input"
+                type="text"
+                [value]="renameText()"
+                (input)="renameText.set($any($event.target).value)"
+                (keydown.enter)="rename(tracker.id)"
+              />
+            </div>
+            <div class="ui-actions">
+              <button
+                type="button"
+                class="ui-btn"
+                [disabled]="!renameText().trim()"
+                (click)="rename(tracker.id)"
+              >
+                Save changes
+              </button>
+              <button type="button" class="ui-btn ui-btn--plain" (click)="renamingId.set(null)">
+                Cancel
+              </button>
+            </div>
+          } @else {
+            <h2 class="ui-card__title">{{ tracker.name }}</h2>
+
+            @if (confirmingId() === tracker.id) {
+              <p>Delete this tracker and all its entries?</p>
+              <div class="ui-actions">
+                <button type="button" class="ui-btn" (click)="removeTracker(tracker.id)">
+                  Delete
+                </button>
+                <button type="button" class="ui-btn ui-btn--plain" (click)="confirmingId.set(null)">
+                  Keep it
+                </button>
+              </div>
+            } @else {
+              <div class="ui-actions">
+                <button type="button" class="ui-btn ui-btn--quiet" (click)="startRename(tracker)">
+                  Rename<span class="sr-only"> {{ tracker.name }}</span>
+                </button>
+                <button
+                  type="button"
+                  class="ui-btn ui-btn--plain"
+                  (click)="confirmingId.set(tracker.id)"
+                >
+                  Delete<span class="sr-only"> {{ tracker.name }}</span>
+                </button>
+              </div>
+            }
+          }
+
+          <section class="entries" [attr.aria-label]="'Entries for ' + tracker.name">
+            @if (addingTo() === tracker.id) {
+              <app-custom-entry-form
+                [idPrefix]="'add-' + tracker.id"
+                (saved)="addEntry(tracker.id, $event)"
+                (cancelled)="addingTo.set(null)"
+              />
+            } @else {
+              <div class="ui-actions">
+                <button
+                  type="button"
+                  class="ui-btn ui-btn--quiet"
+                  (click)="addingTo.set(tracker.id)"
+                >
+                  Add an entry<span class="sr-only"> to {{ tracker.name }}</span>
+                </button>
+              </div>
+            }
+
+            @if (entriesFor(tracker.id).length) {
+              <ol class="entries__list">
+                @for (entry of entriesFor(tracker.id); track entry.id) {
+                  <li class="entries__item">
+                    @if (editingEntryId() === entry.id) {
+                      <app-custom-entry-form
+                        [initial]="inputOf(entry)"
+                        [idPrefix]="'edit-entry-' + entry.id"
+                        submitLabel="Save changes"
+                        (saved)="editEntry(entry.id, $event)"
+                        (cancelled)="editingEntryId.set(null)"
+                      />
+                    } @else {
+                      @if (entry.date) {
+                        <p class="ui-meta">{{ longDate(entry.date) }}</p>
+                      }
+                      @if (entryTimes(entry)) {
+                        <p>{{ entryTimes(entry) }}</p>
+                      }
+                      @if (entry.note) {
+                        <p class="ui-read">{{ entry.note }}</p>
+                      }
+
+                      @if (confirmingEntryId() === entry.id) {
+                        <p>Delete this entry?</p>
+                        <div class="ui-actions">
+                          <button type="button" class="ui-btn" (click)="removeEntry(entry.id)">
+                            Delete
+                          </button>
+                          <button
+                            type="button"
+                            class="ui-btn ui-btn--plain"
+                            (click)="confirmingEntryId.set(null)"
+                          >
+                            Keep it
+                          </button>
+                        </div>
+                      } @else {
+                        <div class="ui-actions">
+                          <button
+                            type="button"
+                            class="ui-btn ui-btn--quiet"
+                            (click)="editingEntryId.set(entry.id)"
+                          >
+                            Edit<span class="sr-only"> this entry</span>
+                          </button>
+                          <button
+                            type="button"
+                            class="ui-btn ui-btn--plain"
+                            (click)="confirmingEntryId.set(entry.id)"
+                          >
+                            Delete<span class="sr-only"> this entry</span>
+                          </button>
+                        </div>
+                      }
+                    }
+                  </li>
+                }
+              </ol>
+            }
+          </section>
+        </li>
+      }
+    </ol>
+  }
+</main>

@@ -1,0 +1,64 @@
+<main class="ui-page">
+  <a class="ui-back" routerLink="/dashboard">Back to your dashboard</a>
+
+  <header>
+    <app-cat pose="sit" says="is helping you get ready." />
+    <h1 class="ui-title">Summary for my doctor</h1>
+    <p class="ui-lede">
+      A clean PDF made from what you have logged. Choose what goes in. It is saved to your device,
+      and nothing is sent anywhere.
+    </p>
+  </header>
+
+  <section class="ui-card" aria-labelledby="range-heading">
+    <h2 class="ui-card__title" id="range-heading">How far back</h2>
+    <div class="ui-actions" role="group" aria-labelledby="range-heading">
+      <button
+        type="button"
+        class="ui-chip"
+        [attr.aria-pressed]="options().days === 30"
+        (click)="setDays(30)"
+      >
+        Last 30 days
+      </button>
+      <button
+        type="button"
+        class="ui-chip"
+        [attr.aria-pressed]="options().days === 90"
+        (click)="setDays(90)"
+      >
+        Last 90 days
+      </button>
+      <button
+        type="button"
+        class="ui-chip"
+        [attr.aria-pressed]="options().days === 'all'"
+        (click)="setDays('all')"
+      >
+        All time
+      </button>
+    </div>
+  </section>
+
+  <fieldset class="ui-card">
+    <legend class="ui-card__title">What to include</legend>
+    @for (item of choices; track item.key) {
+      <label class="ui-check">
+        <input
+          type="checkbox"
+          [checked]="options()[item.key]"
+          (change)="toggle(item.key, $any($event.target).checked)"
+        />
+        {{ item.label }}
+      </label>
+    }
+  </fieldset>
+
+  <div class="ui-actions">
+    <button type="button" class="ui-btn" [disabled]="!anyChosen() || busy()" (click)="make()">
+      {{ busy() ? 'Making your PDF' : 'Save as PDF' }}
+    </button>
+  </div>
+
+  <p class="ui-status" role="status" aria-live="polite">{{ message() }}</p>
+</main>

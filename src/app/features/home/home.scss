@@ -1,0 +1,354 @@
+:host {
+  display: block;
+  position: relative;
+  min-height: 100dvh;
+}
+
+.page {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px clamp(20px, 4vw, 40px) 64px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+}
+
+.wordmark__logo {
+  display: block;
+  height: 32px;
+  width: auto;
+}
+
+.topbar__link {
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: end;
+  gap: 0 32px;
+  padding: 96px 0 72px;
+
+  &__headline {
+    grid-column: 1 / span 3;
+    text-shadow: 0.045em 0.045em 0 #bcaae8;
+    font-size: clamp(2.8rem, 8vw, 6rem);
+    font-weight: 500;
+    line-height: 0.95;
+    letter-spacing: -0.055em;
+  }
+
+  &__cat {
+    grid-column: 4;
+    justify-self: end;
+  }
+}
+
+.streak {
+  grid-column: 1 / span 3;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-size: 1.25rem;
+}
+
+.streak__count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 10px;
+  font-family: var(--font-body);
+  font-style: normal;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--sky);
+  background: var(--ink);
+  border-radius: 999px;
+  box-shadow: 3px 3px 0 #bcaae8;
+}
+
+.band {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 32px;
+  padding: 56px 0;
+  border-top: 1px solid var(--line-strong);
+
+  &__title {
+    grid-column: 1;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 500;
+    line-height: 0.95;
+    letter-spacing: -0.05em;
+  }
+}
+
+.quick {
+  grid-column: 2 / span 3;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 20px 20px 22px;
+    background: var(--surface);
+    border-radius: var(--radius);
+    border: 1px solid var(--line-strong);
+    box-shadow: 5px 5px 0 #bcaae8;
+    color: var(--ink);
+    text-decoration: none;
+    transition:
+      background 0.25s ease,
+      transform 0.25s ease,
+      box-shadow 0.25s ease;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.32);
+      transform: translate(-2px, -2px);
+      box-shadow: 7px 7px 0 #bcaae8;
+    }
+
+    &:hover .quick__label {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    &:hover .quick__number {
+      transform: translateX(4px);
+    }
+  }
+
+  &__number {
+    display: inline-grid;
+    place-items: center;
+    min-width: 26px;
+    height: 26px;
+    padding: 0 8px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--sky);
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1;
+    transition: transform 0.25s ease;
+  }
+
+  &__label {
+    margin-top: 6px;
+    font-size: 1.05rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  &__detail {
+    font-size: 0.88rem;
+    font-weight: 300;
+    line-height: 1.45;
+  }
+}
+
+.charts {
+  grid-column: 2 / span 3;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px 32px;
+}
+
+.chart {
+  &__title {
+    font-size: 1.05rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  &__sub {
+    margin-top: 4px;
+    font-size: 0.88rem;
+    font-weight: 300;
+  }
+}
+
+.strip {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(14, 1fr);
+  gap: 4px;
+  margin: 18px 0 0;
+  padding: 0;
+
+  &__day {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+
+  &__track {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    width: 100%;
+    height: 76px;
+    border: 1px solid var(--line);
+    overflow: hidden;
+  }
+
+  &__bar {
+    width: 100%;
+    height: 0;
+    background: var(--feel-3);
+  }
+
+  &__weekday {
+    font-size: 0.7rem;
+  }
+
+  &__day.is-today &__track {
+    box-shadow: inset 0 0 0 1px var(--accent);
+  }
+
+  &__day.is-today &__weekday {
+    font-weight: 600;
+  }
+}
+
+.strip__bar[data-feel='1'] {
+  height: 28%;
+  background: var(--feel-1);
+}
+.strip__bar[data-feel='2'] {
+  height: 44%;
+  background: var(--feel-2);
+}
+.strip__bar[data-feel='3'] {
+  height: 60%;
+  background: var(--feel-3);
+}
+.strip__bar[data-feel='4'] {
+  height: 78%;
+  background: var(--feel-4);
+}
+.strip__bar[data-feel='5'] {
+  height: 96%;
+  background: var(--feel-5);
+}
+.strip__bar:not([data-feel])[data-logged='yes'] {
+  height: 22%;
+  background: var(--feel-3);
+}
+
+.footnote {
+  padding-top: 32px;
+  border-top: 1px solid var(--line-strong);
+  font-size: 0.88rem;
+}
+
+@media (max-width: 899px) {
+  .hero,
+  .band {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .hero {
+    padding: 56px 0 40px;
+  }
+
+  .hero__headline,
+  .hero__cat,
+  .streak,
+  .band__title,
+  .quick,
+  .charts {
+    grid-column: 1;
+  }
+
+  .hero__cat {
+    justify-self: start;
+    grid-row: 1;
+  }
+
+  .quick {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .charts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .quick {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .strip {
+    gap: 3px;
+  }
+
+  .strip__track {
+    height: 64px;
+  }
+}
+
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .hero__headline {
+    animation: rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .hero__cat {
+    animation: rise 1s 0.25s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .quick__item {
+    animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  @for $i from 1 through 13 {
+    .quick__item:nth-child(#{$i}) {
+      animation-delay: #{0.3s + $i * 0.05s};
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

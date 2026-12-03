@@ -1,0 +1,71 @@
+<div class="ui-field">
+  <label [for]="idPrefix() + '-date'">Date (if left empty, today)</label>
+  <input
+    [id]="idPrefix() + '-date'"
+    class="ui-input"
+    type="date"
+    [max]="today"
+    [value]="draft().date"
+    (input)="set('date', $any($event.target).value)"
+  />
+</div>
+<div class="times">
+  <div class="ui-field">
+    <label [for]="idPrefix() + '-bedtime'">Bedtime</label>
+    <input
+      [id]="idPrefix() + '-bedtime'"
+      class="ui-input"
+      type="time"
+      [value]="draft().bedtime"
+      (click)="openPicker($event)"
+      (input)="set('bedtime', $any($event.target).value)"
+    />
+  </div>
+  <div class="ui-field">
+    <label [for]="idPrefix() + '-wake'">Wake-up time</label>
+    <input
+      [id]="idPrefix() + '-wake'"
+      class="ui-input"
+      type="time"
+      [value]="draft().wake"
+      (click)="openPicker($event)"
+      (input)="set('wake', $any($event.target).value)"
+    />
+  </div>
+</div>
+
+<section class="block" [attr.aria-labelledby]="idPrefix() + '-quality'">
+  <h3 class="block__title" [id]="idPrefix() + '-quality'">How did you sleep?</h3>
+  <div class="ui-scale" role="group" [attr.aria-labelledby]="idPrefix() + '-quality'">
+    @for (option of qualityOptions; track option.level) {
+      <button
+        type="button"
+        class="ui-scale__option"
+        [attr.aria-pressed]="draft().quality === option.level"
+        (click)="setQuality(option.level)"
+      >
+        <span class="ui-scale__number" aria-hidden="true">{{ option.level }}</span>
+        <span class="ui-scale__label">{{ option.label }}</span>
+      </button>
+    }
+  </div>
+</section>
+
+<div class="ui-field">
+  <label [for]="idPrefix() + '-note'">Other notes</label>
+  <textarea
+    [id]="idPrefix() + '-note'"
+    class="ui-textarea"
+    [value]="draft().note"
+    (input)="set('note', $any($event.target).value)"
+  ></textarea>
+</div>
+
+<div class="ui-actions">
+  <button type="button" class="ui-btn" [disabled]="!canSave()" (click)="save()">
+    {{ submitLabel() }}
+  </button>
+  @if (cancellable()) {
+    <button type="button" class="ui-btn ui-btn--plain" (click)="cancelled.emit()">Cancel</button>
+  }
+</div>

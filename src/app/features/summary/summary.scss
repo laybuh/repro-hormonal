@@ -1,0 +1,15 @@
+fieldset {
+  margin: 0;
+  min-width: 0;
+}
+
+legend {
+  float: left;
+  width: 100%;
+  padding: 0;
+  margin-bottom: 4px;
+}
+
+legend + * {
+  clear: both;
+}

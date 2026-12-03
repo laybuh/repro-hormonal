@@ -1,0 +1,103 @@
+<main class="ui-page">
+  <a class="ui-back" routerLink="/dashboard">Back to your dashboard</a>
+
+  <header>
+    <app-cat pose="sit" says="is right here with you." />
+    <h1 class="ui-title">How to support me</h1>
+    <p class="ui-lede">
+      Write this once, then share it with someone so you do not have to explain it every time. You
+      can keep a different version for each person.
+    </p>
+  </header>
+
+  @if (pendingId()) {
+    <aside class="ui-card" aria-label="Changes not saved">
+      <p>You have changes that are not saved yet.</p>
+      <div class="ui-actions">
+        <button type="button" class="ui-btn" (click)="saveAndContinue()">Save and continue</button>
+        <button type="button" class="ui-btn ui-btn--plain" (click)="discardAndContinue()">
+          Discard changes
+        </button>
+        <button type="button" class="ui-btn ui-btn--plain" (click)="pendingId.set(null)">
+          Stay here
+        </button>
+      </div>
+    </aside>
+  }
+
+  @if (pages().length) {
+    <div class="ui-actions" role="group" aria-label="My versions">
+      @for (item of pages(); track item.id) {
+        <button
+          type="button"
+          class="ui-chip"
+          [attr.aria-pressed]="page()?.id === item.id"
+          (click)="select(item.id)"
+        >
+          {{ item.name || 'Untitled' }}
+        </button>
+      }
+    </div>
+  }
+
+  <form class="ui-card" (submit)="addPage($event, newName)">
+    <div class="ui-field">
+      <label for="new-version">Name for a new version</label>
+      <input #newName id="new-version" class="ui-input" type="text" autocomplete="off" />
+    </div>
+    <div class="ui-actions">
+      <button type="submit" class="ui-btn ui-btn--quiet">Add version</button>
+    </div>
+  </form>
+
+  @if (page(); as current) {
+    <section class="ui-card" [attr.aria-label]="current.name || 'Untitled'">
+      <div class="ui-field">
+        <label for="version-name">Name</label>
+        <input
+          id="version-name"
+          class="ui-input"
+          type="text"
+          [value]="draft().name"
+          (input)="setName($any($event.target).value)"
+        />
+      </div>
+
+      @for (section of sections; track section.key) {
+        <div class="ui-field">
+          <label [for]="'support-' + section.key">{{ section.label }}</label>
+          <textarea
+            [id]="'support-' + section.key"
+            class="ui-textarea"
+            [value]="draft().sections[section.key] ?? ''"
+            (input)="setSection(section.key, $any($event.target).value)"
+          ></textarea>
+        </div>
+      }
+
+      <div class="ui-actions">
+        <button type="button" class="ui-btn" [disabled]="!dirty()" (click)="save()">Save</button>
+        <button type="button" class="ui-btn ui-btn--quiet" (click)="copy()">Copy as text</button>
+        <button type="button" class="ui-btn ui-btn--quiet" (click)="savePdf()">Save as PDF</button>
+      </div>
+      <p class="ui-status" role="status" aria-live="polite">{{ status() }}</p>
+      <p class="ui-quiet">Sections left empty are left out when you copy.</p>
+
+      @if (confirmingId() === current.id) {
+        <p>Delete this version?</p>
+        <div class="ui-actions">
+          <button type="button" class="ui-btn" (click)="remove(current.id)">Delete</button>
+          <button type="button" class="ui-btn ui-btn--plain" (click)="confirmingId.set(null)">
+            Keep it
+          </button>
+        </div>
+      } @else {
+        <div class="ui-actions">
+          <button type="button" class="ui-btn ui-btn--plain" (click)="confirmingId.set(current.id)">
+            Delete this version
+          </button>
+        </div>
+      }
+    </section>
+  }
+</main>

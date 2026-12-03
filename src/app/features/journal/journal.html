@@ -1,0 +1,201 @@
+<main class="ui-page">
+  <a class="ui-back" routerLink="/dashboard">Back to your dashboard</a>
+
+  <header>
+    <app-cat pose="lay" says="is here while you write." />
+    <h1 class="ui-title">Journal</h1>
+    <p class="ui-lede">What's on your mind?</p>
+  </header>
+
+  <form class="ui-card" (submit)="saveNew($event)">
+    <div class="ui-field">
+      <label for="journal-title">Title (optional)</label>
+      <input
+        id="journal-title"
+        class="ui-input"
+        type="text"
+        [value]="draft().title"
+        (input)="setDraft('title', $any($event.target).value)"
+      />
+    </div>
+    <div class="ui-field">
+      <label for="journal-body">Entry</label>
+      <textarea
+        id="journal-body"
+        class="ui-textarea ui-textarea--tall"
+        [value]="draft().body"
+        (input)="setDraft('body', $any($event.target).value)"
+      ></textarea>
+    </div>
+    <div class="ui-actions">
+      <button type="submit" class="ui-btn" [disabled]="!canSave()">Save entry</button>
+    </div>
+  </form>
+
+  <section aria-label="Prompts">
+    @if (!promptsOpen()) {
+      <button type="button" class="ui-btn ui-btn--plain" (click)="openPrompts()">
+        Need a prompt?
+      </button>
+    } @else {
+      <div class="ui-card">
+        @if (currentPrompt()) {
+          <p class="ui-read" role="status" aria-live="polite">{{ currentPrompt() }}</p>
+        }
+        <div class="ui-actions">
+          <button type="button" class="ui-btn ui-btn--quiet" (click)="nextPrompt()">
+            Show me another
+          </button>
+          <button type="button" class="ui-btn ui-btn--plain" (click)="closePrompts()">Close</button>
+          <button
+            type="button"
+            class="ui-btn ui-btn--plain"
+            [attr.aria-expanded]="ownOpen()"
+            (click)="ownOpen.set(!ownOpen())"
+          >
+            Add my own
+          </button>
+        </div>
+
+        @if (ownOpen()) {
+          <div class="ui-field">
+            <label for="own-prompt">Your prompt</label>
+            <textarea #ownPrompt id="own-prompt" class="ui-textarea"></textarea>
+          </div>
+          <div class="ui-actions">
+            <button type="button" class="ui-btn" (click)="addOwn(ownPrompt)">Save prompt</button>
+          </div>
+
+          @if (customPrompts().length) {
+            <ul class="ui-list" aria-label="My prompts">
+              @for (prompt of customPrompts(); track prompt.id) {
+                <li class="ui-item">
+                  @if (editingPromptId() === prompt.id) {
+                    <div class="ui-field">
+                      <label [for]="'edit-' + prompt.id">Edit prompt</label>
+                      <textarea
+                        #editPrompt
+                        [id]="'edit-' + prompt.id"
+                        class="ui-textarea"
+                        [value]="prompt.text"
+                      ></textarea>
+                    </div>
+                    <div class="ui-actions">
+                      <button
+                        type="button"
+                        class="ui-btn"
+                        (click)="savePrompt(prompt.id, editPrompt.value)"
+                      >
+                        Save
+                      </button>
+                      <button
+                        type="button"
+                        class="ui-btn ui-btn--plain"
+                        (click)="editingPromptId.set(null)"
+                      >
+                        Cancel
+                      </button>
+                    </div>
+                  } @else {
+                    <p>{{ prompt.text }}</p>
+                    <div class="ui-actions">
+                      <button
+                        type="button"
+                        class="ui-btn ui-btn--quiet"
+                        (click)="editingPromptId.set(prompt.id)"
+                      >
+                        Edit<span class="sr-only"> this prompt</span>
+                      </button>
+                      <button
+                        type="button"
+                        class="ui-btn ui-btn--plain"
+                        (click)="removePrompt(prompt.id)"
+                      >
+                        Delete<span class="sr-only"> this prompt</span>
+                      </button>
+                    </div>
+                  }
+                </li>
+              }
+            </ul>
+          }
+        }
+      </div>
+    }
+  </section>
+
+  @if (entries().length) {
+    <ol class="ui-list" aria-label="Your entries, newest first">
+      @for (entry of entries(); track entry.id) {
+        <li class="ui-card">
+          @if (editingId() === entry.id) {
+            <div class="ui-field">
+              <label [for]="'title-' + entry.id">Title (optional)</label>
+              <input
+                #editTitle
+                [id]="'title-' + entry.id"
+                class="ui-input"
+                type="text"
+                [value]="entry.title"
+              />
+            </div>
+            <div class="ui-field">
+              <label [for]="'body-' + entry.id">Entry</label>
+              <textarea
+                #editBody
+                [id]="'body-' + entry.id"
+                class="ui-textarea ui-textarea--tall"
+                [value]="entry.body"
+                (input)="editBodyText.set(editBody.value)"
+              ></textarea>
+            </div>
+            <div class="ui-actions">
+              <button
+                type="button"
+                class="ui-btn"
+                [disabled]="!editBodyText().trim()"
+                (click)="saveEdit(entry.id, editTitle.value, editBody.value)"
+              >
+                Save changes
+              </button>
+              <button type="button" class="ui-btn ui-btn--plain" (click)="editingId.set(null)">
+                Cancel
+              </button>
+            </div>
+          } @else {
+            <p class="ui-meta">{{ when(entry) }}</p>
+            @if (entry.title) {
+              <h2 class="ui-card__title">{{ entry.title }}</h2>
+            }
+            <p class="ui-read">{{ entry.body }}</p>
+
+            @if (confirmingId() === entry.id) {
+              <p>Delete this entry?</p>
+              <div class="ui-actions">
+                <button type="button" class="ui-btn" (click)="remove(entry.id)">Delete</button>
+                <button type="button" class="ui-btn ui-btn--plain" (click)="confirmingId.set(null)">
+                  Keep it
+                </button>
+              </div>
+            } @else {
+              <div class="ui-actions">
+                <button type="button" class="ui-btn ui-btn--quiet" (click)="startEdit(entry)">
+                  Edit<span class="sr-only"> this entry</span>
+                </button>
+                <button
+                  type="button"
+                  class="ui-btn ui-btn--plain"
+                  (click)="confirmingId.set(entry.id)"
+                >
+                  Delete<span class="sr-only"> this entry</span>
+                </button>
+              </div>
+            }
+          }
+        </li>
+      }
+    </ol>
+  }
+
+  <app-crisis-line variant="journal" />
+</main>

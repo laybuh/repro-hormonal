@@ -1,0 +1,57 @@
+<main class="lock">
+  <img class="lock__logo" src="orbitr-logo.png" alt="orbitr" width="78" height="32" />
+  <app-cat class="lock__cat" pose="sit" [only]="welcome" [hideName]="true" />
+
+  @if (!forgot()) {
+    <h1 class="lock__title">Welcome <em class="accent">back.</em></h1>
+    <form class="lock__form" (submit)="unlock($event)">
+      <div class="ui-field">
+        <label for="unlock-pin">Enter your PIN</label>
+        <input
+          id="unlock-pin"
+          class="ui-input lock__pin"
+          type="password"
+          inputmode="numeric"
+          autocomplete="off"
+          maxlength="6"
+          autofocus
+          [value]="pin()"
+          (input)="pin.set($any($event.target).value); error.set('')"
+        />
+      </div>
+      <p class="ui-status" role="status" aria-live="polite">{{ error() }}</p>
+      <button type="submit" class="ui-btn" [disabled]="checking() || !pin()">Unlock</button>
+    </form>
+    <button type="button" class="lock__forgot" (click)="forgot.set(true)">Forgot your PIN?</button>
+  } @else {
+    <h1 class="lock__title">Forgot your <em class="accent">PIN?</em></h1>
+    <p class="lock__text">
+      We can't recover your PIN, since everything stays on your device. The only way back in is to
+      delete everything orbitr saved on this device and start fresh. It can't be undone. If you have
+      a backup file, you can import it afterward in Settings.
+    </p>
+    <div class="ui-field">
+      <label for="forgot-confirm">Type DELETE to confirm.</label>
+      <input
+        id="forgot-confirm"
+        class="ui-input"
+        autocomplete="off"
+        [value]="deleteText()"
+        (input)="deleteText.set($any($event.target).value)"
+      />
+    </div>
+    <div class="ui-actions">
+      <button
+        type="button"
+        class="ui-btn"
+        [disabled]="deleteText().trim() !== 'DELETE'"
+        (click)="startOver()"
+      >
+        Delete everything and start fresh
+      </button>
+      <button type="button" class="ui-btn ui-btn--plain" (click)="cancelForgot()">
+        Go back
+      </button>
+    </div>
+  }
+</main>

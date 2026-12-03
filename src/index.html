@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>orbitr</title>
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="orbitr. Hormonal and Reproductive Health Support." />
+    <meta name="application-name" content="orbitr" />
+    <meta name="apple-mobile-web-app-title" content="orbitr" />
+    <meta property="og:site_name" content="orbitr" />
+    <meta property="og:title" content="orbitr" />
+    <meta property="og:description" content="Hormonal and Reproductive Health Support" />
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="icons/icon-48.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icons/icon-180.png" />
+    <meta name="theme-color" content="#d6cdf4" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  </head>
+  <body>
+    <app-root></app-root>
+    <script>
+      if ("serviceWorker" in navigator && !["localhost", "127.0.0.1"].includes(location.hostname)) {
+        navigator.serviceWorker.register("sw.js").then((registration) => {
+          const current = [...document.scripts].map((script) => script.src).find((src) => /\/main-[\w-]+\.js$/.test(src));
+          const checkForUpdate = () => {
+            registration.update();
+            if (!current) return;
+            fetch("/", { cache: "no-store" })
+              .then((response) => response.text())
+              .then((html) => {
+                if (!html.includes(new URL(current).pathname.slice(1))) location.reload();
+              })
+              .catch(() => {});
+          };
+          document.addEventListener("visibilitychange", () => {
+            if (document.visibilityState === "visible") checkForUpdate();
+          });
+          setInterval(checkForUpdate, 30 * 60 * 1000);
+        });
+      }
+    </script>
+  </body>
+</html>

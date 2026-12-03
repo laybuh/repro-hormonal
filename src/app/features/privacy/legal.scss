@@ -1,0 +1,52 @@
+.logo {
+  display: block;
+  height: 32px;
+  width: auto;
+  margin: 8px 0;
+}
+
+.updated {
+  margin-top: 16px;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+.legal {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 0.88rem;
+  line-height: 1.65;
+
+  h2 {
+    margin-top: 14px;
+    font-size: 0.98rem;
+    font-weight: 600;
+  }
+
+  h2:first-child {
+    margin-top: 0;
+  }
+
+  ul {
+    margin: 0;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  a {
+    color: var(--accent);
+  }
+}
+
+.other {
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+
+  a {
+    color: var(--accent);
+    font-weight: 500;
+  }
+}

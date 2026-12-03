@@ -1,0 +1,25 @@
+<div class="region" role="status" aria-live="polite">
+  @if (open()) {
+    <div class="cheer">
+      @if (cat.visible()) {
+        <app-cat-sprite
+          class="cheer__cat"
+          [color]="cat.color()"
+          pose="idle"
+          [scale]="3"
+          facing="right"
+        />
+      }
+      <div class="cheer__text">
+        <p class="cheer__title">Saved on this device.</p>
+        <p class="cheer__line">{{ line() }}</p>
+        @if (streakLine()) {
+          <p class="cheer__streak">{{ streakLine() }}</p>
+        }
+      </div>
+      <button type="button" class="cheer__close" aria-label="Close" (click)="close()">
+        &times;
+      </button>
+    </div>
+  }
+</div>

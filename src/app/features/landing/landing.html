@@ -1,0 +1,129 @@
+<main class="screen">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" routerLink="/">
+      <img class="brand__logo" src="orbitr-logo.png" [alt]="appName" width="97" height="40" />
+    </a>
+    <div class="nav__links">
+      <a routerLink="/dashboard">Dashboard</a>
+      <a routerLink="/your-data">Data &amp; backups</a>
+      <a routerLink="/privacy">Privacy</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <h1 class="title">
+      <span class="title__line">You’re not</span>
+      <em class="accent shimmer">alone.</em>
+    </h1>
+
+    <div class="hero__text">
+      <p class="eyebrow">{{ tagline }}</p>
+
+      <p class="lede">
+        A place to talk about and plan what your body is going through, so you feel heard and
+        supported.
+      </p>
+
+      <a class="start" routerLink="/dashboard">
+        <span class="start__icon" aria-hidden="true"
+          ><svg viewBox="0 0 24 24" width="14" height="14">
+            <path
+              d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.2 0 3.7 1.2 5.2 3 1.5-1.8 3-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"
+              fill="currentColor"
+            /></svg
+        ></span>
+        <em class="accent">{{ started() ? 'Go to your dashboard' : 'Get started' }}</em>
+      </a>
+
+      <p class="conditions">
+        PCOS &middot; Endo &middot; PMDD &middot; Adeno &middot; Repro &middot; Menstrual &middot;
+        Other
+      </p>
+    </div>
+
+    <img class="hero__photo" src="hero-photo.webp" alt="" width="1110" height="1920" />
+    <img
+      class="hero__photo hero__photo--soft"
+      src="hero-photo.webp"
+      alt=""
+      width="1110"
+      height="1920"
+    />
+
+    <button type="button" class="hero__cat" aria-label="Pet the cat" (click)="sprite.pet()">
+      <app-cat-sprite
+        #sprite
+        color="black"
+        pose="sit"
+        [scale]="6"
+        [lively]="false"
+        facing="right"
+      />
+    </button>
+  </section>
+
+  <section class="features" aria-labelledby="features-title">
+    <h2 class="features__title" id="features-title">Features</h2>
+    <ul class="features__list stagger">
+      @for (feature of features; track feature.title; let i = $index) {
+        <li class="feature">
+          <span class="feature__number" aria-hidden="true">{{ numerals[i] }}</span>
+          <h3 class="feature__title">{{ feature.title }}</h3>
+          <p class="feature__text">{{ feature.text }}</p>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <app-get-app class="get-app-spot" />
+
+  <section class="features" aria-labelledby="resources-title">
+    <h2 class="features__title" id="resources-title">Resources</h2>
+    <ul class="features__list">
+      @for (resource of resources; track resource.name) {
+        <li class="feature feature--featured">
+          <div class="feature__body">
+            <div class="feature__tags">
+              @if (resource.tag) {
+                <span class="feature__tag">{{ resource.tag }}</span>
+              }
+            </div>
+            <h3 class="feature__title">{{ resource.name }}</h3>
+            @if (resource.quote) {
+              <blockquote class="quote">
+                @for (paragraph of resource.quote; track paragraph) {
+                  <p>{{ paragraph }}</p>
+                }
+              </blockquote>
+            }
+            @for (paragraph of resource.about; track paragraph) {
+              <p class="feature__text">{{ paragraph }}</p>
+            }
+          </div>
+          <div class="feature__links">
+            @for (link of resource.links; track link.url) {
+              <a
+                class="link-btn"
+                [class.link-btn--primary]="link.primary"
+                [href]="link.url"
+                target="_blank"
+                rel="noopener noreferrer"
+                >{{ link.label }}<span class="sr-only"> (opens in a new tab)</span></a
+              >
+            }
+          </div>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <footer class="foot">
+    <p class="legal">
+      Not a replacement for medical care. &middot;
+      <a routerLink="/privacy">Privacy Policy</a> &middot;
+      <a routerLink="/privacy/health">Health Data Privacy Policy</a> &middot;
+      <a routerLink="/your-data">Data &amp; backups</a> &middot;
+      <a routerLink="/credits">Credits</a>
+    </p>
+  </footer>
+</main>

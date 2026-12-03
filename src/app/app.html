@@ -1,0 +1,6 @@
+@if (lock.locked()) {
+  <app-lock-screen />
+} @else {
+  <router-outlet />
+  <app-cat-cheer />
+}

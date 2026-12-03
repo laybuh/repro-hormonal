@@ -1,0 +1,64 @@
+:host {
+  display: block;
+  min-height: 100dvh;
+}
+
+.lock {
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 32px 20px 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 20px;
+
+  &__logo {
+    align-self: flex-start;
+    height: 32px;
+    width: auto;
+  }
+
+  &__cat {
+    align-self: center;
+    margin-top: 24px;
+  }
+
+  &__title {
+    text-align: center;
+    text-shadow: 0.045em 0.045em 0 #bcaae8;
+    font-size: clamp(2.4rem, 9vw, 3.4rem);
+    font-weight: 500;
+    line-height: 0.95;
+    letter-spacing: -0.05em;
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  &__pin {
+    text-align: center;
+    font-size: 1.6rem;
+    letter-spacing: 0.4em;
+  }
+
+  &__forgot {
+    align-self: center;
+    padding: 8px;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    font: inherit;
+    font-size: 0.95rem;
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+  }
+
+  &__text {
+    line-height: 1.5;
+  }
+}

@@ -1,0 +1,94 @@
+<div class="dates">
+  <div class="ui-field">
+    <label [for]="idPrefix() + '-start'">Start date (if left empty, today)</label>
+    <input
+      [id]="idPrefix() + '-start'"
+      class="ui-input"
+      type="date"
+      [max]="today"
+      [value]="draft().start"
+      (input)="set('start', $any($event.target).value)"
+    />
+  </div>
+  <div class="ui-field">
+    <label [for]="idPrefix() + '-end'">End date</label>
+    <input
+      [id]="idPrefix() + '-end'"
+      class="ui-input"
+      type="date"
+      [min]="draft().start || today"
+      [value]="draft().end"
+      (input)="set('end', $any($event.target).value)"
+    />
+  </div>
+</div>
+
+<section class="block" [attr.aria-labelledby]="idPrefix() + '-symptoms'">
+  <h3 class="block__title" [id]="idPrefix() + '-symptoms'">Symptoms</h3>
+  <app-word-list
+    #symptomList
+    [words]="mySymptoms()"
+    [selected]="draft().symptoms"
+    [fieldId]="idPrefix() + '-new-symptom'"
+    fieldLabel="Add to my list"
+    groupLabel="Symptoms"
+    hint="Tap any symptom you've added before to include it."
+    (toggled)="toggle('symptoms', $event)"
+    (added)="addSymptom($event)"
+    (removed)="deleteSymptom($event)"
+    (pendingChange)="pendingSymptom.set($event)"
+  />
+</section>
+
+<section class="block" [attr.aria-labelledby]="idPrefix() + '-places'">
+  <h3 class="block__title" [id]="idPrefix() + '-places'">Where it hurts</h3>
+  <app-word-list
+    #placeList
+    [words]="myPlaces()"
+    [selected]="draft().places"
+    [fieldId]="idPrefix() + '-new-place'"
+    fieldLabel="Add a place"
+    groupLabel="Places"
+    hint="Tap any place you've added before to include it."
+    (toggled)="toggle('places', $event)"
+    (added)="addPlace($event)"
+    (removed)="deletePlace($event)"
+    (pendingChange)="pendingPlace.set($event)"
+  />
+</section>
+
+<section class="block" [attr.aria-labelledby]="idPrefix() + '-emotions'">
+  <h3 class="block__title" [id]="idPrefix() + '-emotions'">Emotions</h3>
+  <app-word-list
+    #emotionList
+    [words]="myEmotions()"
+    [selected]="draft().emotions"
+    [fieldId]="idPrefix() + '-new-emotion'"
+    fieldLabel="Add all the emotions you feel"
+    groupLabel="Your emotions"
+    hint="Tap any emotion you've added before to include it."
+    (toggled)="toggle('emotions', $event)"
+    (added)="addEmotion($event)"
+    (removed)="deleteEmotion($event)"
+    (pendingChange)="pendingEmotion.set($event)"
+  />
+</section>
+
+<div class="ui-field">
+  <label [for]="idPrefix() + '-note'">Other notes</label>
+  <textarea
+    [id]="idPrefix() + '-note'"
+    class="ui-textarea"
+    [value]="draft().note"
+    (input)="set('note', $any($event.target).value)"
+  ></textarea>
+</div>
+
+<div class="ui-actions">
+  <button type="button" class="ui-btn" [disabled]="!canSave()" (click)="save()">
+    {{ submitLabel() }}
+  </button>
+  @if (cancellable()) {
+    <button type="button" class="ui-btn ui-btn--plain" (click)="cancelled.emit()">Cancel</button>
+  }
+</div>

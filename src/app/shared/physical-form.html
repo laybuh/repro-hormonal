@@ -1,0 +1,81 @@
+<div class="ui-field">
+  <label [for]="idPrefix() + '-date'">Date (if left empty, today)</label>
+  <input
+    [id]="idPrefix() + '-date'"
+    class="ui-input"
+    type="date"
+    [max]="today"
+    [value]="date()"
+    (input)="date.set($any($event.target).value)"
+  />
+</div>
+
+<section class="block" [attr.aria-labelledby]="idPrefix() + '-feeling'">
+  <h3 class="block__title" [id]="idPrefix() + '-feeling'">How is your body?</h3>
+  <div class="ui-scale" role="group" [attr.aria-labelledby]="idPrefix() + '-feeling'">
+    @for (option of feelingOptions; track option.level) {
+      <button
+        type="button"
+        class="ui-scale__option"
+        [attr.aria-pressed]="draft().feeling === option.level"
+        (click)="setFeeling(option.level)"
+      >
+        <span class="ui-scale__number" aria-hidden="true">{{ option.level }}</span>
+        <span class="ui-scale__label">{{ option.label }}</span>
+      </button>
+    }
+  </div>
+</section>
+
+<section class="block" [attr.aria-labelledby]="idPrefix() + '-symptoms'">
+  <h3 class="block__title" [id]="idPrefix() + '-symptoms'">Symptoms</h3>
+  <app-word-list
+    #symptomList
+    [words]="mySymptoms()"
+    [selected]="draft().symptoms"
+    [fieldId]="idPrefix() + '-new-symptom'"
+    fieldLabel="Add to my list"
+    groupLabel="Symptoms"
+    hint="Tap any symptom you've added before to include it today."
+    (toggled)="toggleSymptom($event)"
+    (added)="addSymptom($event)"
+    (removed)="deleteSymptom($event)"
+    (pendingChange)="pendingSymptom.set($event)"
+  />
+</section>
+
+<section class="block" [attr.aria-labelledby]="idPrefix() + '-pain'">
+  <h3 class="block__title" [id]="idPrefix() + '-pain'">Where it hurts</h3>
+  <app-word-list
+    #placeList
+    [words]="myPlaces()"
+    [selected]="placeNames()"
+    [fieldId]="idPrefix() + '-pain-area'"
+    fieldLabel="Add a place"
+    groupLabel="Places"
+    hint="Tap any place you've added before to include it today."
+    (toggled)="togglePlace($event)"
+    (added)="addPlace($event)"
+    (removed)="deletePlace($event)"
+    (pendingChange)="pendingPlace.set($event)"
+  />
+</section>
+
+<div class="ui-field">
+  <label [for]="idPrefix() + '-note'">Other notes</label>
+  <textarea
+    [id]="idPrefix() + '-note'"
+    class="ui-textarea"
+    [value]="draft().note"
+    (input)="setNote($any($event.target).value)"
+  ></textarea>
+</div>
+
+<div class="ui-actions">
+  <button type="button" class="ui-btn" [disabled]="!canSave()" (click)="save()">
+    {{ submitLabel() }}
+  </button>
+  @if (cancellable()) {
+    <button type="button" class="ui-btn ui-btn--plain" (click)="cancelled.emit()">Cancel</button>
+  }
+</div>
