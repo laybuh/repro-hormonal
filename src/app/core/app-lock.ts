@@ -3,7 +3,8 @@ import { readJson, readText, removeKey, writeJson, writeText } from './local-sto
 
 export const LOCK_KEY = 'rht.lock.v1';
 export const PIN_ASKED_KEY = 'rht.pin-asked.v1';
-const RELOCK_MS = 24 * 60 * 60 * 1000;
+export const LOCK_ACTIVE_KEY = 'rht.lock-active.v1';
+const RELOCK_MS = 60 * 60 * 1000;
 
 interface StoredLock {
   salt: string;
@@ -33,20 +34,38 @@ export function isValidPin(pin: string): boolean {
 @Injectable({ providedIn: 'root' })
 export class AppLock {
   private stored = readJson<StoredLock | null>(LOCK_KEY, null);
-  private hiddenAt = 0;
 
   readonly enabled = signal(this.stored !== null);
-  readonly locked = signal(this.stored !== null);
+  readonly locked = signal(this.stored !== null && this.awayTooLong());
   readonly asked = signal(this.stored !== null || readText(PIN_ASKED_KEY) === 'yes');
 
   constructor() {
+    this.markActive();
     document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'hidden') {
-        this.hiddenAt = Date.now();
-      } else if (this.enabled() && this.hiddenAt && Date.now() - this.hiddenAt > RELOCK_MS) {
+      if (document.visibilityState === 'visible' && this.enabled() && this.awayTooLong()) {
         this.locked.set(true);
       }
+      this.markActive();
     });
+    window.addEventListener('pagehide', () => this.markActive());
+    setInterval(() => {
+      if (document.visibilityState === 'visible') this.markActive();
+    }, 60 * 1000);
+  }
+
+  private awayTooLong(): boolean {
+    const last = Number(readText(LOCK_ACTIVE_KEY));
+    return !last || Date.now() - last > RELOCK_MS;
+  }
+
+  private markActive(): void {
+    if (!this.locked()) writeText(LOCK_ACTIVE_KEY, String(Date.now()));
+  }
+
+  lockNow(): void {
+    if (!this.enabled()) return;
+    this.locked.set(true);
+    removeKey(LOCK_ACTIVE_KEY);
   }
 
   markAsked(): void {
@@ -61,7 +80,10 @@ export class AppLock {
 
   async unlock(pin: string): Promise<boolean> {
     const ok = await this.check(pin);
-    if (ok) this.locked.set(false);
+    if (ok) {
+      this.locked.set(false);
+      this.markActive();
+    }
     return ok;
   }
 

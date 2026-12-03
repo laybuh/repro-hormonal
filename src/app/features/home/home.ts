@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { AppLock } from '../../core/app-lock';
 import { CatStore } from '../../core/cat-store';
 import { Cat } from '../../shared/cat';
 import { CatPose } from '../../shared/cat-sprite';
@@ -28,6 +29,7 @@ export class Home {
   private readonly mood = inject(MoodStore);
   protected readonly cat = inject(CatStore);
   protected readonly streaks = inject(Streaks);
+  protected readonly lock = inject(AppLock);
 
   protected readonly appName = APP_NAME;
 

@@ -36,8 +36,9 @@ import { PinSetup } from '../../shared/pin-setup';
 
         <section class="ui-card">
           <p>
-            orbitr will ask for it every time you open it. If you forget it, we can't recover it,
-            and the only way back in is to delete everything orbitr saved on this device.
+            orbitr will ask for it when you haven't used it for an hour. If you forget it, we can't
+            recover it, and the only way back in is to delete everything orbitr saved on this
+            device.
           </p>
           <p>
             For maximum privacy, we recommend using orbitr on a device you use alone and keeping it

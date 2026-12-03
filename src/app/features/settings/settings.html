@@ -44,8 +44,8 @@
     <h2 class="band__title" id="lock-title">Your <em class="accent">lock</em></h2>
     <div class="band__body">
       <p>
-        Add a PIN so only you can open orbitr on this device. It's optional. orbitr asks for it every
-        time you open it, and once a day if you leave it open.
+        Add a PIN so only you can open orbitr on this device. It's optional. orbitr asks for it when
+        you haven't used it for an hour, and you can lock it yourself any time.
       </p>
       <p>
         For maximum privacy, we recommend using orbitr on a device you use alone and keeping it
@@ -60,7 +60,10 @@
         @if (lock.enabled()) {
           <p class="ui-quiet">orbitr is locked with a PIN.</p>
           <div class="ui-actions">
-            <button type="button" class="ui-btn" (click)="startLock('change')">Change PIN</button>
+            <button type="button" class="ui-btn" (click)="lock.lockNow()">Lock now</button>
+            <button type="button" class="ui-btn ui-btn--plain" (click)="startLock('change')">
+              Change PIN
+            </button>
             <button type="button" class="ui-btn ui-btn--plain" (click)="startLock('off')">
               Turn off lock
             </button>
@@ -89,7 +92,9 @@
           }
           @if (lockMode() !== 'off') {
             <div class="ui-field">
-              <label for="pin-new">{{ lockMode() === 'set' ? 'PIN' : 'New PIN' }} (4 to 6 numbers)</label>
+              <label for="pin-new"
+                >{{ lockMode() === 'set' ? 'PIN' : 'New PIN' }} (4 to 6 numbers)</label
+              >
               <input
                 id="pin-new"
                 class="ui-input"
@@ -119,7 +124,9 @@
             <button type="submit" class="ui-btn" [disabled]="savingLock()">
               {{ lockMode() === 'off' ? 'Turn off lock' : 'Save PIN' }}
             </button>
-            <button type="button" class="ui-btn ui-btn--plain" (click)="cancelLock()">Cancel</button>
+            <button type="button" class="ui-btn ui-btn--plain" (click)="cancelLock()">
+              Cancel
+            </button>
           </div>
         </form>
       }

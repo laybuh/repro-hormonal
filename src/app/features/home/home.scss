@@ -352,3 +352,18 @@
     transform: none;
   }
 }
+
+.topbar__links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.topbar__lock {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  font-family: inherit;
+  cursor: pointer;
+}

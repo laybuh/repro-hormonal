@@ -3,7 +3,14 @@
     <a class="wordmark" routerLink="/">
       <img class="wordmark__logo" src="orbitr-logo.png" [alt]="appName" width="78" height="32" />
     </a>
-    <a class="topbar__link" routerLink="/settings">Settings</a>
+    <div class="topbar__links">
+      @if (lock.enabled()) {
+        <button type="button" class="topbar__link topbar__lock" (click)="lock.lockNow()">
+          Lock
+        </button>
+      }
+      <a class="topbar__link" routerLink="/settings">Settings</a>
+    </div>
   </nav>
 
   <header class="hero">

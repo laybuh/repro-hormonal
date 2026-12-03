@@ -81,7 +81,7 @@ export class Settings {
     event.preventDefault();
     const mode = this.lockMode();
     if (mode !== 'set' && !(await this.lock.check(this.currentPin()))) {
-      this.lockStatus.set("That isn't your current PIN.");
+      this.lockStatus.set('Incorrect PIN. Try again.');
       return;
     }
     if (mode === 'off') {

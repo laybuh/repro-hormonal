@@ -34,7 +34,7 @@ export class LockScreen {
     const ok = await this.lock.unlock(this.pin());
     this.checking.set(false);
     if (!ok) {
-      this.error.set("That PIN isn't right. Try again.");
+      this.error.set('Incorrect PIN. Try again.');
       this.pin.set('');
     }
   }

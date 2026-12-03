@@ -4,7 +4,7 @@ import { CatStore } from './cat-store';
 import { JournalStore } from './journal-store';
 import { removeKey } from './local-store';
 import { STREAKS_KEY } from './streaks';
-import { LOCK_KEY, PIN_ASKED_KEY } from './app-lock';
+import { LOCK_ACTIVE_KEY, LOCK_KEY, PIN_ASKED_KEY } from './app-lock';
 import { CustomStore } from './custom-store';
 import { CycleStore } from './cycle-store';
 import { MedicationStore } from './medication-store';
@@ -25,6 +25,7 @@ const LEGACY_KEYS = [
   STREAKS_KEY,
   LOCK_KEY,
   PIN_ASKED_KEY,
+  LOCK_ACTIVE_KEY,
 ];
 
 @Injectable({ providedIn: 'root' })
