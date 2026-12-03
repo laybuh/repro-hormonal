@@ -520,6 +520,15 @@
   }
 }
 
+@keyframes glide {
+  from {
+    transform: translateY(28px);
+  }
+  to {
+    transform: none;
+  }
+}
+
 @keyframes settle {
   from {
     opacity: 0;
@@ -583,7 +592,7 @@
   @supports (animation-timeline: view()) {
     .stagger .feature,
     .features__title {
-      animation: rise linear both;
+      animation: glide linear both;
       animation-timeline: view();
       animation-range: entry 0% cover 28%;
     }
