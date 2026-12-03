@@ -638,3 +638,24 @@
   display: block;
   margin: 8px 0 56px;
 }
+
+@media (min-width: 901px) and (orientation: portrait) {
+  .hero {
+    grid-template-rows: 1fr auto;
+  }
+
+  .hero__photo {
+    height: 42%;
+  }
+
+  .hero__cat {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: end;
+    justify-self: start;
+  }
+
+  .hero__text {
+    grid-row: 2;
+  }
+}
