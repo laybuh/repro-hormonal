@@ -74,7 +74,7 @@ html {
 body {
   margin: 0;
   min-height: 100dvh;
-  background: #ece7f9;
+  background: #ffffff;
   color: var(--ink);
   font-family: var(--font-body);
   font-size: 16px;
@@ -133,7 +133,11 @@ button {
 body::before {
   content: '';
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100vh;
+  height: 100lvh;
   z-index: -1;
   pointer-events: none;
   background: var(--dreamy);
