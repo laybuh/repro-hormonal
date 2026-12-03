@@ -21,7 +21,7 @@ export function isInstalledApp(): boolean {
           Install orbitr on your phone or tablet to open it straight from your home screen.
         </p>
         <div>
-          <a class="ui-btn" routerLink="/get-app">Add orbitr to your home screen</a>
+          <a class="ui-btn" routerLink="/get-app">Add to home screen</a>
         </div>
       </section>
     }

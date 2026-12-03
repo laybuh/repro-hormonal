@@ -7,7 +7,7 @@ export interface JournalEntry extends Syncable {
   createdAt: string;
 }
 
-export interface CustomPrompt extends Syncable {
+interface CustomPrompt extends Syncable {
   text: string;
 }
 

@@ -18,7 +18,7 @@ export function clockTime(value: string): string {
   return time.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
 }
 
-export function sleepLength(bedtime: string, wake: string): string {
+function sleepLength(bedtime: string, wake: string): string {
   if (!bedtime || !wake) return '';
   const toMinutes = (value: string) => {
     const [hours, minutes] = value.split(':').map(Number);

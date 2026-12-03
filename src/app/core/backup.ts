@@ -23,7 +23,7 @@ interface Section {
   merge: (items: Syncable[]) => void;
 }
 
-export interface ImportResult {
+interface ImportResult {
   added: number;
 }
 

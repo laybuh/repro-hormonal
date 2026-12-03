@@ -1,10 +1,10 @@
-export interface ResourceLink {
+interface ResourceLink {
   label: string;
   url: string;
   primary?: boolean;
 }
 
-export interface Resource {
+interface Resource {
   name: string;
   tag?: string;
   quote?: string[];

@@ -53,9 +53,10 @@
   --glass: rgba(255, 255, 255, 0.16);
   --glass-line: #000000;
 
-  --font-body: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'Outfit', 'Helvetica Neue', Arial, sans-serif;
   --font-pixel: 'Pixelify Sans', 'Courier New', monospace;
-  --font-display: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Outfit', 'Helvetica Neue', Arial, sans-serif;
+  --font-title: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
   --font-accent: 'Instrument Serif', Georgia, 'Times New Roman', serif;
   --grain: none;
 
@@ -90,6 +91,12 @@ h3 {
   line-height: 1.05;
   margin: 0;
   letter-spacing: -0.035em;
+}
+
+h1,
+.band__title,
+.features__title {
+  font-family: var(--font-title);
 }
 
 p {

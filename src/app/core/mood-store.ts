@@ -10,7 +10,7 @@ export interface MoodEntry extends Syncable {
   note: string;
 }
 
-export interface FeelingWord extends Syncable {
+interface FeelingWord extends Syncable {
   name: string;
 }
 

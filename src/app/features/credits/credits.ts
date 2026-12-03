@@ -75,11 +75,6 @@ export class Credits {
 
   protected readonly fonts: Credit[] = [
     {
-      what: 'Inter Tight',
-      by: 'Rasmus Andersson',
-      href: 'https://fonts.google.com/specimen/Inter+Tight',
-    },
-    {
       what: 'Instrument Serif',
       by: 'Instrument',
       href: 'https://fonts.google.com/specimen/Instrument+Serif',
@@ -88,6 +83,11 @@ export class Credits {
       what: 'Pixelify Sans',
       by: 'Stefie Justprince',
       href: 'https://fonts.google.com/specimen/Pixelify+Sans',
+    },
+    {
+      what: 'Inter Tight',
+      by: 'Rasmus Andersson',
+      href: 'https://fonts.google.com/specimen/Inter+Tight',
     },
     { what: 'Outfit', by: 'Rodrigo Fuenzalida', href: 'https://fonts.google.com/specimen/Outfit' },
   ];

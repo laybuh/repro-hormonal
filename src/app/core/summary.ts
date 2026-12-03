@@ -29,7 +29,7 @@ export interface SummaryOptions {
   support: boolean;
 }
 
-export interface SummaryData {
+interface SummaryData {
   checkIns: CheckIn[];
   moods: MoodEntry[];
   sleep: SleepEntry[];
@@ -46,12 +46,12 @@ export interface SummaryData {
   support: SupportPage[];
 }
 
-export interface SummaryLine {
+interface SummaryLine {
   text: string;
   detail?: boolean;
 }
 
-export interface SummarySection {
+interface SummarySection {
   heading: string;
   lines: SummaryLine[];
 }

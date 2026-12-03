@@ -11,13 +11,13 @@ export const CAT_COLORS: readonly { color: CatColor; label: string }[] = [
   { color: 'brown', label: 'Brown' },
 ];
 
-export interface CatSettings extends Syncable {
+interface CatSettings extends Syncable {
   color: CatColor;
   name: string;
   hidden: boolean;
 }
 
-export type CatInput = Pick<CatSettings, 'color' | 'name' | 'hidden'>;
+type CatInput = Pick<CatSettings, 'color' | 'name' | 'hidden'>;
 
 const CAT_ID = 'cat';
 

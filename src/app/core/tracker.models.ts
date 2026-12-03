@@ -1,6 +1,6 @@
 export type FeelingLevel = 1 | 2 | 3 | 4 | 5;
 
-export interface FeelingOption {
+interface FeelingOption {
   level: FeelingLevel;
   label: string;
   meaning: string;
@@ -14,7 +14,7 @@ export const FEELING_OPTIONS: readonly FeelingOption[] = [
   { level: 5, label: 'Good', meaning: 'A lighter day' },
 ];
 
-export type PainIntensity = 1 | 2 | 3;
+type PainIntensity = 1 | 2 | 3;
 
 export const PAIN_INTENSITIES: readonly { level: PainIntensity; label: string }[] = [
   { level: 1, label: 'Light' },
@@ -22,7 +22,7 @@ export const PAIN_INTENSITIES: readonly { level: PainIntensity; label: string }[
   { level: 3, label: 'Strong' },
 ];
 
-export interface PainMark {
+interface PainMark {
   area: string;
   intensity: PainIntensity | null;
 }
